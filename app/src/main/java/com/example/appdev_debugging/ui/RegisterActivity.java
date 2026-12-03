@@ -67,6 +67,8 @@ public class RegisterActivity extends AppCompatActivity{
     //    a) Find where an email is decided to be "valid" (follow authManager.register(...) below).
     //    b) Run the existing unit tests: right-click app/src/test/java -> Run 'Tests in ...'.
     //       Read the failing test's name and message. Which test fails, and what does it tell you?
+    //  - Email validity is decided by Validator which uses EMAIL_PATTERN. Its final domain rule required
+    //    at least 3 letters the last dot, so it rejected ph.
     //    c) Test your guess quickly in an online regex tester or a tiny JUnit test before fixing.
     //    d) Fix it, re-run the tests until they pass, and explain what part of the rule was wrong.
     //
@@ -81,6 +83,7 @@ public class RegisterActivity extends AppCompatActivity{
     //    b) Make a truth table for hasLetter / hasDigit (4 rows). For each row, write what the
     //       rule SHOULD return and what the code ACTUALLY returns.
     //    c) Fix the condition. Confirm with the unit tests (one of them should be failing right now).
+    //  - I observed that the no numbers password is accepted so there's a missing requirement causes rejected.
     private void attemptRegister() {
         clearErrors();
 

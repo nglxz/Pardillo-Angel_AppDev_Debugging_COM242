@@ -99,10 +99,13 @@ public class LoginActivity extends AppCompatActivity{
     //  and log in with it. Does it work? Now try a new account with a capital letter in the password.
     //  Your tasks:
     //    a) Write down the pattern you observe (which passwords work and which don't?).
+    //  - My observation is that all lowercase password work, while the uppercase one is fail.
     //    b) Set a breakpoint on the authManager.login(...) line below, run in Debug mode, and use
     //       "Step Into" (F7) to follow the password all the way to where it is checked.
     //       Watch the value of the password variable at each step in the Variables panel.
+    //  - I removed the lowercasing so login verifies the original password unchanged.
     //    c) Identify the exact line that breaks it, fix it, and explain WHY it broke.
+    //  - The breakpoint doesn't set.
     //
     // TODO(DEBUG #2): Users with capital letters in their email can't log in after registering.
     //  Steps to reproduce (fix DEBUG #1 first so logins can succeed at all):
@@ -113,6 +116,8 @@ public class LoginActivity extends AppCompatActivity{
     //       It should say the account already exists, but it is accepted.
     //  Your tasks:
     //    a) Compare with the same steps using an all-lowercase email. What's different?
+    //  - All lowercase emails worked because their saved keys matched. Mixed emails failed because add stored the raw address,
+    //    while duplicate checks used trimmed, lowercase addresses.
     //    b) Use breakpoints (or Log.d(...) + Logcat) to inspect how an email is SAVED versus how
     //       it is LOOKED UP. Print the exact strings being compared.
     //    c) Hint for investigation only: a HashMap compares keys with equals(), and "A".equals("a") is false.

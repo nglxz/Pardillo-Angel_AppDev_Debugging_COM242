@@ -48,6 +48,8 @@ public class HomeActivity extends AppCompatActivity{
         //  Your tasks:
         //    a) Explain why the bug only appears when "Remember me" was ticked AND the app is restarted.
         //       (Think: where does the session live in each case: memory or disk?)
+        //  - When I swipe away the app or restarted it, it directly show the sign in page.
+        //    It may be the user repository in memory  that affect what happens.
         //    b) Use Android Studio's Device Explorer to open
         //       /data/data/com.example.simplelogin/shared_prefs/ and inspect the XML file there
         //       before login, after login, and after logout. What do you see?
